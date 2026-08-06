@@ -1,0 +1,22 @@
+# Opcional: si prefieres PostgreSQL en vez del SQLite por defecto.
+#
+# 1. docker compose up -d
+# 2. En backend/.env pon:
+#      DATABASE_URL=postgresql://maybisweb:maybisweb@localhost:5432/maybisweb
+# 3. Corre el backend normalmente (python seed.py / uvicorn ...)
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: maybisweb
+      POSTGRES_PASSWORD: maybisweb
+      POSTGRES_DB: maybisweb
+    ports:
+      - "5432:5432"
+    volumes:
+      - maybisweb_pgdata:/var/lib/postgresql/data
+
+volumes:
+  maybisweb_pgdata:
